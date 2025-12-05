@@ -1,0 +1,873 @@
+/* Import the Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    background-color: #f8f8f8; /* Light gray background for the body */
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Global transitions for interactive elements */
+button, a {
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    text-decoration: none;
+}
+
+/* Image styling */
+img {
+    max-width: 100%;
+    width: 80px;
+    height: auto;
+    display: block; /* Removes extra space below images */
+    margin-right: 20px;
+}
+
+.logo {
+    display: flex;
+}
+
+/* Navigation Bar Styles */
+.navbar {
+    background-color:silver;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+     /* py-4 */
+}
+
+.navbar-content {
+    display: flex;
+    align-items: center;  /* ស្មើកម្ពស់ */
+    justify-content: space-between;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;  /* ស្មើកម្ពស់ logo និង menu */
+    gap: 2rem;            /* ចន្លោះបន្ថែមពី logo ទៅ menu */
+    flex-grow: 1;         /* ឲ្យ navbar-left លាយ menu និង logo ជាមួយគ្នា */
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;          /* ប្ដូរ justify-content ទៅ gap */
+    margin: 0;
+    padding: 0;
+    align-items: center;  /* ស្មើកម្ពស់ menu links */
+    width: auto;          /* ដក 100% ចេញ ដើម្បី menu មិនត្រូវ stretch */
+}
+
+.logo {
+    margin-right: 1rem;   /* spacing រវាង logo និង menu */
+    line-height: 1;       /* បង្វិលកម្ពស់ logo */
+}
+
+.logo:hover {
+    color: #6B46C1; /* hover:text-purple-700 */
+}
+/* Menu container */
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly; /* links ស្មើគ្នា */
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    width: 100%; /* optional: បើចង់ links ចាប់ពេញ navbar */
+}
+
+/* Menu links */
+.menu li a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    text-align: center; /* center text inside each link */
+}
+
+/* Hover effect */
+.menu li a:hover {
+    color: #4c6ef5;
+}
+
+/* Responsive adjustments for small screens */
+/* Menu horizontal desktop */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;     /* spacing ល្អ */
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    width: auto;     /* important: កុំអោយ stretch 100% */
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #fff;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border-radius: 0 0 10px 10px;
+    }
+
+    .menu.show {
+        display: flex;
+    }
+}
+
+
+
+    .menu li a {
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+    }
+
+
+.dropdown {
+    position: relative;
+    /* group-like behavior handled by JS if needed, or by specific hover states */
+}
+
+.menu-button {
+    display: flex;
+    align-items: center;
+    color: #4a5568; /* text-gray-700 */
+    padding: 0.5rem 0.75rem; /* px-3 py-2 */
+    border-radius: 0.5rem; /* rounded-lg */
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.menu-button:hover {
+    color: #6B46C1; /* hover:text-purple-700 */
+}
+
+.menu-button:focus {
+    outline: none; /* focus:outline-none */
+}
+
+.menu-arrow-icon {
+    width: 1rem; /* w-4 */
+    height: 1rem; /* h-4 */
+    margin-left: 0.25rem; /* ml-1 */
+    transform: rotate(0deg); /* initial state */
+}
+
+/* For dropdown hover effect, would typically need JS or more complex CSS */
+/* .dropdown:hover .menu-arrow-icon {
+    transform: rotate(180deg);
+} */
+ .search-bar-container {
+    position: relative;
+    flex-grow: 1; /* flex-grow */
+    margin-left: 1rem; /* mx-4 */
+    margin-right: 1rem; /* mx-4 */
+    max-width: 20rem; /* max-w-xs */
+}
+
+@media (min-width: 768px) { /* md:max-w-lg */
+    .search-bar-container {
+        max-width: 32rem;
+    }
+}
+
+.search-input {
+    width: 100%; /* w-full */
+    padding: 0.5rem 2.5rem 0.5rem 1rem; /* pl-4 pr-10 py-2 */
+    border-radius: 5px;
+    background-color:rgba(120, 120, 120, 0.1);
+    border: none;
+}
+
+.search-input:focus {
+    outline: none; /* focus:outline-none */
+    border-color: transparent; /* focus:border-transparent */
+    box-shadow: 0 0 0 2px #8B5CF6; /* focus:ring-2 focus:ring-purple-500 */
+}
+
+.search-button {
+    position: absolute;
+    right: 0.75rem; /* right-3 */
+    top: 50%; /* top-1/2 */
+    transform: translateY(-50%); /* -translate-y-1/2 */
+    color: #6b7280; /* text-gray-500 */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.search-button:hover {
+    color: #6B46C1; /* hover:text-purple-700 */
+}
+
+.search-icon {
+    width: 1.25rem; /* w-5 */
+    height: 1.25rem; /* h-5 */
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* space-x-3 */
+}
+
+@media (min-width: 768px) { /* md:space-x-4 */
+    .navbar-right {
+        gap: 1rem;
+    }
+}
+
+.cart-button {
+    color: #4a5568; /* text-gray-700 */
+    padding: 0.5rem; /* p-2 */
+    border-radius: 0.5rem; /* rounded-lg */
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.cart-button:hover {
+    color: #6B46C1; /* hover:text-purple-700 */
+}
+
+.cart-button:focus {
+    outline: none; /* focus:outline-none */
+}
+
+.cart-icon {
+    width: 1.5rem; /* w-6 */
+    height: 1.5rem; /* h-6 */
+}
+
+.sign-in-button {
+    padding: 0.5rem 1rem; /* px-4 py-2 */
+    color: #4a5568; /* text-gray-700 */
+    border-radius: 9999px; /* rounded-full */
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.sign-in-button:hover {
+    color: #6B46C1; /* hover:text-purple-700 */
+}
+
+.create-account-button {
+    padding: 0.5rem 1rem; /* px-4 py-2 */
+    background-color: #6B46C1; /* bg-purple-700 */
+    color: #ffffff; /* text-white */
+    border-radius: 9999px; /* rounded-full */
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+.create-account-button:hover {
+    background-color: #553C9A; /* hover:bg-purple-800 */
+}
+
+.create-account-button:focus {
+    outline: none; /* focus:outline-none */
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5), 0 0 0 4px rgba(139, 92, 246, 0.5); /* focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 */
+}
+
+/* Hero Section Styles */
+.hero-section {
+    width: 100%;
+}
+
+.hero-background {
+    position: relative;
+    background-image: url('bg.png');
+    background-size: cover;
+    background-position: center;
+    height: 600px; /* h-[600px] */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* justify-start */
+    overflow: hidden; /* overflow-hidden */
+}
+
+@media (min-width: 768px) { /* md:h-[700px] */
+    .hero-background {
+        height: 88vh;
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: #6B46C1; /* bg-purple-800 */
+    opacity: 0.7; /* opacity-70 */
+}
+
+.hero-content {
+    position: relative; /* z-10 */
+    z-index: 10;
+    color: #ffffff; /* text-white */
+    padding: 2rem; /* p-8 */
+    max-width: 100vw; /* max-w-4xl */
+    margin-left: auto; /* mx-auto, then overridden below */
+    margin-right: auto; /* mx-auto */
+    display: flex;
+    
+}
+
+#book-icon {
+    width: 30vw;
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 768px) { /* md:p-16 md:ml-20 */
+    .hero-content {
+        padding: 4rem;
+        margin-left: 5rem; /* md:ml-20, override mx-auto */
+        margin-right: auto; /* Keep auto for right margin */
+    }
+}
+
+
+.promo-tags {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem; /* mb-4 */
+    gap: 0.75rem; /* space-x-3 */
+}
+.rating-tags {
+    position:relative;
+}
+
+.hot-promo-badge {
+    background-color: #EC4899; /* bg-pink-500 */
+}
+
+.rating-promo-badge {
+    background-color: hsl(235, 100%, 18%); /* bg-pink-500 */
+}
+
+.hot-promo-badge, .rating-promo-badge {
+    color: #ffffff; /* text-white */
+    font-size: 0.75rem; /* text-xs */
+    font-weight: 600; /* font-semibold */
+    padding: 0.25rem 0.75rem; /* px-3 py-1 */
+    border-radius: 99px; /* rounded-full */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+}
+
+.promo-text {
+    color: #ffffff; /* text-white */
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500; /* font-medium */
+}
+
+.hero-heading {
+    font-size: 2.25rem; /* text-4xl */
+    font-weight: 700; /* font-bold */
+    line-height: 1.25; /* leading-tight */
+    margin-top: 1rem; /* mt-4 */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* drop-shadow-lg approximation */
+}
+
+@media (min-width: 640px) { /* sm:text-5xl */
+    .hero-heading {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 768px) { /* md:text-6xl */
+    .hero-heading {
+        font-size: 3.75rem;
+    }
+}
+
+.hero-description {
+    margin-top: 1rem; /* mt-4 */
+    font-size: 1rem; /* text-base */
+    max-width: 28rem; /* max-w-xl */
+    opacity: 0.9; /* opacity-90 */
+    line-height: 1.625; /* leading-relaxed */
+}
+
+@media (min-width: 768px) { /* md:text-lg */
+    .hero-description {
+        font-size: 1.125rem;
+    }
+}
+
+.go-to-collections-button {
+    margin-top: 2rem; /* mt-8 */
+    padding: 0.75rem 1.5rem; /* px-6 py-3 */
+    background-color: #7C3AED; /* bg-purple-600 */
+    color: #ffffff; /* text-white */
+    border-radius: 9999px; /* rounded-full */
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* space-x-2 */
+    transform: scale(1); /* initial state for transform hover:scale-105 */
+}
+
+.go-to-collections-button:hover {
+    background-color: #6D28D9; /* hover:bg-purple-700 */
+    transform: scale(1.05); /* hover:scale-105 */
+}
+
+.go-to-collections-button:focus {
+    outline: none; /* focus:outline-none */
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5), 0 0 0 4px rgba(139, 92, 246, 0.5); /* focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 */
+}
+
+.button-arrow-icon {
+    width: 1.25rem; /* w-5 */
+    height: 1.25rem; /* h-5 */
+}
+
+.trending {
+    padding: 40px 20px;
+    background-color: #f9f9f9; /* Light background for the trending section */
+    text-align: center;
+}
+
+.trending h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.book-grid {
+    display: flex; /* Change from grid to flex */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    gap: 25px; /* Spacing between cards */
+    padding-bottom: 20px; /* Add some padding for the scrollbar */
+    max-width: 100%; /* Ensure it doesn't overflow its parent on smaller screens */
+    justify-content: flex-start; /* Align items to the start */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    scroll-snap-type: x mandatory; /* Optional: for snapping to cards */
+    
+}
+
+/* Optional: Hide scrollbar for a cleaner look, but keep functionality */
+.book-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.book-grid::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 10px;
+}
+
+.book-grid::-webkit-scrollbar-thumb {
+    background: #7f70a1;
+    border-radius: 10px;
+}
+
+.book-grid::-webkit-scrollbar-thumb:hover {
+    background: #464170;
+}
+
+
+.book-card {
+    flex: 0 0 auto; /* Prevent cards from shrinking or growing, maintain their size */
+    width: 200px; /* Fixed width for each card */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+    scroll-snap-align: start; /* Optional: for snapping to cards */
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+.book-card img {
+    width: 100%;
+    height: 250px; /* Fixed height for consistent display */
+    object-fit: cover; /* Ensures the whole image is visible */
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.book-card .book-genre-label {
+    font-weight: bold;
+    color:#604bbd;
+}
+.book-card .book-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+    white-space: nowrap;
+    text-wrap:initial;
+}
+
+.book-card .book-author {
+    font-size: 0.9em;
+    color: #000e5e;
+    margin-bottom: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.price-button {
+    /* background-color:#9eb0ff;
+    border: #060684 1px solid;
+    border-radius: 5px; */
+    margin-top: 10px;
+    padding: 5px 10px; 
+    background-color: none;
+    border: none;
+    font-weight: bold;
+    color: rgb(255, 85, 0);
+}
+
+/* styles.css */
+
+
+
+/* --- Modal Styles (Sale Listing View) --- */
+.book-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.book-modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none; /* Disable interaction when hidden */
+    visibility: hidden; /* Hide completely */
+}
+
+.book-modal-content {
+    background: linear-gradient(135deg, #f9f9f9, #ffffff); /* Light gradient background */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 900px; /* Make it wider for more "page-like" feel */
+    width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-modal-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #888;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.close-modal-button:hover {
+    color: #333;
+}
+
+.modal-left {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-right: 20px;
+    border-right: 1px solid #eee;
+}
+
+.modal-right {
+    flex: 2;
+    min-width: 350px; /* Slightly wider for details */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.modal-book-cover {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.modal-book-title {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    line-height: 1.2;
+}
+
+.modal-book-author {
+    font-size: 1.2em;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+}
+
+.modal-book-genre,
+.modal-book-isbn, /* New style for ISBN */
+.modal-book-publisher { /* New style for Publisher */
+    font-size: 1em;
+    color: #150068;
+    margin-bottom: 5px; /* Reduced margin for new lines */
+    font-style: italic;
+}
+
+.modal-book-rating {
+    font-size: 1em;
+    color: #ff9d00;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-book-description {
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.modal-book-price {
+    font-size: 2em;
+    color: #e74c3c;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-add-to-cart {
+    background-color: #050067;
+    color: #f1f3ff;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.modal-add-to-cart:hover {
+    background-color: #ffb920;
+    color: #000e5e;
+    border: none;
+    transform: translateY(-2px);
+}
+/* Prevent body scrolling when modal is open */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Responsive adjustments for modal */
+@media (max-width: 768px) {
+    .book-modal-content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .modal-left,
+    .modal-right {
+        min-width: unset;
+        width: 100%;
+        padding-right: 0;
+        border-right: none;
+        text-align: center;
+    }
+
+    .modal-book-cover {
+        max-width: 60%;
+    }
+
+    .modal-book-title {
+        font-size: 1.8em;
+    }
+}
+
+
+
+
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.dropdown-content a {
+    padding: 10px 14px;
+    text-decoration: none;
+    display: block;
+    color: #333;
+}
+
+.dropdown-content a:hover {
+    background-color: #f2f2f2;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+
+.footer {
+    background:black;
+    color: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer .box-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto 1.5rem;
+}
+
+.footer .box {
+    flex: 1 1 180px;  /* smaller boxes */
+    text-align: left;
+}
+
+.footer .box h3 {
+    margin-bottom: 0.8rem;
+    font-size: 16px;
+    color: #ffcc00;
+}
+
+.footer .box a {
+    display: block;
+    color: white;
+    margin-bottom: 0.3rem;
+    text-decoration: none;
+    font-size: 13px; /* smaller font */
+    transition: 0.3s;
+}
+
+.footer .box a:hover {
+    color: #ffcc00;
+}
+
+.footer .share {
+    margin-bottom: 1rem;
+}
+
+.footer .share a {
+    display: inline-block;
+    margin: 3px;
+    padding: 0.3rem 0.6rem;  /* smaller buttons */
+    background: white;
+    color: green;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12px; /* smaller font */
+    transition: 0.3s;
+}
+
+.footer .share a:hover {
+    background: #ffcc00;
+    color: #222;
+}
+
+.footer .credit {
+    font-size: 20px;
+    color: green;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer .box-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer .box {
+        text-align: center;
+    }
+    .footer .share a {
+        margin: 3px 2px;
+        padding: 0.3rem 0.5rem;
+        font-size: 12px;
+    }
+}
